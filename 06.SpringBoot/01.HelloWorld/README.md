@@ -164,19 +164,19 @@ Maven 默认从 `src/main/java` 编译业务代码，从 `src/main/resources` �
 
 各部分的用途：
 
-| 配置 | 作用 |
-| --- | --- |
-| `modelVersion` | Maven POM 模型版本，不是 Maven 软件版本 |
-| `spring-boot-starter-parent` | 提供依赖版本管理、编译编码和插件默认配置 |
-| `relativePath` 为空 | 不从上级目录寻找本地父 POM，按声明的坐标解析 Spring Boot 父项目 |
-| `groupId` | 项目所属组织或命名空间 |
-| `artifactId` | 项目名称的一部分，也用于生成 JAR 文件名 |
-| `version` | 当前项目版本，`SNAPSHOT` 表示开发中的版本 |
-| `java.version` | 本项目的 Java 编译目标；不会替你安装或切换 JDK |
-| `starter-web` | 引入 Spring MVC、内嵌 Tomcat、Jackson JSON 转换等 Web 依赖 |
-| `starter-validation` | 提供 Jakarta Bean Validation 的实现，用于检查请求参数 |
-| `starter-test` | 提供 JUnit Jupiter、Spring Test 等测试工具，`test` 作用域不会打入运行包 |
-| `spring-boot-maven-plugin` | 支持 `spring-boot:run`，并在当前父 POM 配置下将普通 JAR 重新打包为可执行 JAR |
+| 配置                           | 作用                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| `modelVersion`               | Maven POM 模型版本，不是 Maven 软件版本                                        |
+| `spring-boot-starter-parent` | 提供依赖版本管理、编译编码和插件默认配置                                       |
+| `relativePath` 为空          | 不从上级目录寻找本地父 POM，按声明的坐标解析 Spring Boot 父项目                |
+| `groupId`                    | 项目所属组织或命名空间                                                         |
+| `artifactId`                 | 项目名称的一部分，也用于生成 JAR 文件名                                        |
+| `version`                    | 当前项目版本，`SNAPSHOT` 表示开发中的版本                                    |
+| `java.version`               | 本项目的 Java 编译目标；不会替你安装或切换 JDK                                 |
+| `starter-web`                | 引入 Spring MVC、内嵌 Tomcat、Jackson JSON 转换等 Web 依赖                     |
+| `starter-validation`         | 提供 Jakarta Bean Validation 的实现，用于检查请求参数                          |
+| `starter-test`               | 提供 JUnit Jupiter、Spring Test 等测试工具，`test` 作用域不会打入运行包      |
+| `spring-boot-maven-plugin`   | 支持 `spring-boot:run`，并在当前父 POM 配置下将普通 JAR 重新打包为可执行 JAR |
 
 `starter` 是一组常用依赖的集合。这些依赖的版本由 Spring Boot 管理，因此这里不需要分别填写版本。未显式填写 `packaging` 时，Maven 默认使用 `jar`。
 
@@ -399,10 +399,10 @@ curl -i -X POST 'http://localhost:8080/api/hello' \
 
 接口约定汇总：
 
-| 方法与路径 | 输入 | 成功响应 | 常见失败 |
-| --- | --- | --- | --- |
-| `GET /api/hello` | 可选查询参数 `name`，缺省为 `World` | 200，包含 `message` 的 JSON | 空白或超长名字返回 400 |
-| `POST /api/hello` | JSON 对象中的必填 `name` | 200，包含 `message` 的 JSON | 缺失、空白、超长名字或无效 JSON 返回 400 |
+| 方法与路径          | 输入                                    | 成功响应                      | 常见失败                                 |
+| ------------------- | --------------------------------------- | ----------------------------- | ---------------------------------------- |
+| `GET /api/hello`  | 可选查询参数 `name`，缺省为 `World` | 200，包含 `message` 的 JSON | 空白或超长名字返回 400                   |
+| `POST /api/hello` | JSON 对象中的必填 `name`              | 200，包含 `message` 的 JSON | 缺失、空白、超长名字或无效 JSON 返回 400 |
 
 ## 11. 编写并运行自动化测试
 
@@ -512,22 +512,38 @@ mvn spring-boot:run \
 
 此项目可以作为独立 Maven 项目运行，不需要将它加入已有 Maven 示例的父项目。
 
+### IDEA 提示“源发行版 17 需要目标发行版 17”
+
+这表示 Java 源码级别与编译目标版本不一致，例如实际编译参数为 `-source 17 -target 11`。虽然提示中包含“警告”，这种组合会使 javac 编译失败。只在运行配置中选择 JDK 17 不够，因为运行 JRE、项目 SDK、模块语言级别和编译目标是不同设置。
+
+在打开本示例的 IDEA 窗口中，依次检查：
+
+1. **File → Project Structure → Project**：SDK 选择已安装的 JDK 17，Language level 选择 `17` 或跟随 SDK 的默认值。
+2. **Project Structure → Modules → spring-boot-demo**：Sources 中的 Language level 为 `17` 或 Project default；Dependencies 中的 Module SDK 选择 Project SDK（17）。
+3. **Settings → Build, Execution, Deployment → Compiler → Java Compiler**：Project bytecode version 设为 `17`；若存在 `spring-boot-demo` 模块覆盖项，也设为 `17`。macOS 可用 `⌘,` 打开 Settings。
+4. **Settings → Build Tools → Maven**（位于 Build, Execution, Deployment 下）：检查 Importing 的导入 JDK 和 Runner 的 JRE，选择 Project JDK（17）或 JDK 17。不同 IDEA 版本的选项名称可能略有差异。
+5. 在 Maven 工具窗口执行 **Reload All Maven Projects**，再执行 **Build → Rebuild Project**，最后运行 `DemoApplication`。
+
+本次排查发现，本示例 `.idea/misc.xml` 中的项目 SDK 和语言级别仍为 11，运行配置却单独选择了 17。现已将项目 SDK、语言级别及 `.idea/compiler.xml` 中的项目/模块字节码目标统一为 17；POM 保持 `<java.version>17</java.version>`。
+
+若 IDEA 在文件修改时已经打开，请先关闭并重新打开本示例，让它重新读取配置，再进行 Maven Reload。若仍显示旧值，按上述界面步骤设置，避免 IDE 内存中的旧配置覆盖磁盘修改。本仓库根目录还有一套独立的 `.idea` 配置；这里修正的是通过本示例 `pom.xml` 单独打开的项目。
+
 ## 15. 常见问题与排查顺序
 
-| 现象 | 原因与处理 |
-| --- | --- |
-| `mvn: command not found` | 安装 Maven，重新打开终端并检查 PATH |
-| `release version 17 not supported` | Maven 使用了旧 JDK；检查 `mvn -version` 并设置 `JAVA_HOME` |
-| `UnsupportedClassVersionError` | 运行 JAR 的 Java 版本过旧；用 Java 17 或兼容的新版本运行 |
-| 找不到 POM | 当前目录不正确；进入包含本示例 `pom.xml` 的目录 |
-| 依赖下载失败 | 检查网络、Maven 镜像/代理设置；修复后可执行 `mvn -U clean verify` 重试 |
-| `Port 8080 was already in use` | 停止之前启动的服务，或按第 13 步覆盖端口 |
-| `curl: ... Failed to connect` | 检查服务是否启动成功，并核对端口；不要只看启动命令是否执行 |
-| 浏览器访问 `/` 得到 404 | 本例只提供 `/api/hello`，没有首页 |
-| POST 返回 415 | 确认设置 `Content-Type: application/json` |
-| POST 返回 400 | 检查 JSON 语法、必填名字和长度约束 |
-| Controller 没有被扫描 | 确认包名位于 `com.example.demo` 下，并与源码目录对应 |
-| 修改后响应没变化 | 本例未加入 DevTools；源码修改后重启开发服务，JAR 运行则需重新打包并重启 |
+| 现象                                 | 原因与处理                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------ |
+| `mvn: command not found`           | 安装 Maven，重新打开终端并检查 PATH                                      |
+| `release version 17 not supported` | Maven 使用了旧 JDK；检查 `mvn -version` 并设置 `JAVA_HOME`           |
+| `UnsupportedClassVersionError`     | 运行 JAR 的 Java 版本过旧；用 Java 17 或兼容的新版本运行                 |
+| 找不到 POM                           | 当前目录不正确；进入包含本示例 `pom.xml` 的目录                        |
+| 依赖下载失败                         | 检查网络、Maven 镜像/代理设置；修复后可执行 `mvn -U clean verify` 重试 |
+| `Port 8080 was already in use`     | 停止之前启动的服务，或按第 13 步覆盖端口                                 |
+| `curl: ... Failed to connect`      | 检查服务是否启动成功，并核对端口；不要只看启动命令是否执行               |
+| 浏览器访问 `/` 得到 404            | 本例只提供 `/api/hello`，没有首页                                      |
+| POST 返回 415                        | 确认设置 `Content-Type: application/json`                              |
+| POST 返回 400                        | 检查 JSON 语法、必填名字和长度约束                                       |
+| Controller 没有被扫描                | 确认包名位于 `com.example.demo` 下，并与源码目录对应                   |
+| 修改后响应没变化                     | 本例未加入 DevTools；源码修改后重启开发服务，JAR 运行则需重新打包并重启  |
 
 排查端口占用时，macOS 可以执行 `lsof -nP -iTCP:8080 -sTCP:LISTEN`，先确认进程属于哪个程序，再决定停止哪个服务。
 
