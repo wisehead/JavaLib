@@ -1,0 +1,37 @@
+
+N	java:S106"9Replace this use of System.out or System.err by a logger.(öÀ¯¸
+S	java:S106"9Replace this use of System.out or System.err by a logger.(«ÆÙªıÿÿÿÿ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(·¢õ™ıÿÿÿÿ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(ƒÀº˜øÿÿÿÿ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(ªÓ¼áşÿÿÿÿ
+N	java:S106"9Replace this use of System.out or System.err by a logger.(ø‰­©
+S	java:S106"9Replace this use of System.out or System.err by a logger.(™ò×Ëúÿÿÿÿ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(‰¾íÊüÿÿÿÿ
+N	java:S106"9Replace this use of System.out or System.err by a logger.(ŸÓ§˜
+S	java:S106"9Replace this use of System.out or System.err by a logger.(ªÓ¼áşÿÿÿÿ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(§‚€øùÿÿÿÿ
+N	java:S106"9Replace this use of System.out or System.err by a logger.(«‘“İ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(“Úú©úÿÿÿÿ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(“»¼ıÿÿÿÿ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(ªÓ¼áşÿÿÿÿ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(ÎèÛ»üÿÿÿÿ
+N	java:S106"9Replace this use of System.out or System.err by a logger.(Ş ›”
+M	java:S106"9Replace this use of System.out or System.err by a logger.(óÿİD
+S	java:S106"9Replace this use of System.out or System.err by a logger.(òÆÿ…üÿÿÿÿ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(ªÓ¼áşÿÿÿÿ
+S	java:S106 "9Replace this use of System.out or System.err by a logger.(Ê¼¨Îşÿÿÿÿ
+M	java:S106!"9Replace this use of System.out or System.err by a logger.(¦œ¾y
+N	java:S106""9Replace this use of System.out or System.err by a logger.(€Âê
+N	java:S106#"9Replace this use of System.out or System.err by a logger.(Ê©ó°
+S	java:S106$"9Replace this use of System.out or System.err by a logger.(ªÓ¼áşÿÿÿÿ
+N	java:S106'"9Replace this use of System.out or System.err by a logger.(• Ç
+N	java:S106("9Replace this use of System.out or System.err by a logger.(äéèØ
+N	java:S106)"9Replace this use of System.out or System.err by a logger.(âö•è
+N	java:S106*"9Replace this use of System.out or System.err by a logger.(‘¦œı
+S	java:S106+"9Replace this use of System.out or System.err by a logger.(ªÓ¼áşÿÿÿÿ
+N	java:S106."9Replace this use of System.out or System.err by a logger.(¹èºğ
+S	java:S106/"9Replace this use of System.out or System.err by a logger.(µñõìşÿÿÿÿ
+N	java:S1061"9Replace this use of System.out or System.err by a logger.(¨ëì
+S	java:S1064"9Replace this use of System.out or System.err by a logger.(®¸òêşÿÿÿÿ
+0
+java:S1220""Move this file to a named package.
